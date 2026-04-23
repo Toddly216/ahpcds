@@ -1,5 +1,6 @@
 <script>
     // Updated documents
+    const calendar26_27Link = 'https://ahpcds.s3.us-east-2.amazonaws.com/2026-2027+AHPCDS+Calendar.pdf';
     const calendar25_26Link = 'https://ahpcds.s3.us-east-2.amazonaws.com/2025-2026+School+Calendar.pdf';
     const enrollmentFormTxHhsLink = 'https://ahpcds.s3.us-east-2.amazonaws.com/Enrollment+Form+-+TX+Health+and+Human+Services.pdf';
 
@@ -39,15 +40,26 @@
                                     We provide child care Monday through Friday, except for closure days shown on the calendar.
                                 </p>
                             </div>
-                            <a
-                                href={calendar25_26Link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn btn-primary btn-lg btn-pill flex-shrink-0"
-                                aria-label="Open Calendar 2025–2026 PDF"
-                            >
-                                Calendar 2025–2026
-                            </a>
+                            <div class="d-flex flex-column gap-2 flex-shrink-0">
+                                <a
+                                    href={calendar26_27Link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-primary btn-lg btn-pill"
+                                    aria-label="Open Calendar 2026–2027 PDF"
+                                >
+                                    Calendar 2026–2027
+                                </a>
+                                <a
+                                    href={calendar25_26Link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-primary btn-lg btn-pill"
+                                    aria-label="Open Calendar 2025–2026 PDF"
+                                >
+                                    Calendar 2025–2026
+                                </a>
+                            </div>
                         </div>
 
                         <div class="mt-4">
