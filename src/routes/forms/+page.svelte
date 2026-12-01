@@ -1,8 +1,34 @@
 <script>
-    export let data;
+    import { onMount } from 'svelte';
+
+    const SCHOOL_INFO_ID = 5299;
+    const API_URL = `https://www.toddly.app/api/public/schools/${SCHOOL_INFO_ID}/enrollment-docs`;
 
     /** @type {Array<{id: number, filename: string, displayName: string|null, downloadUrl: string}>} */
-    const documents = data.documents || [];
+    let documents = [];
+    let loading = true;
+
+    onMount(async () => {
+        try {
+            const res = await fetch(API_URL, {
+                headers: { 'Accept': 'application/json' },
+            });
+            if (!res.ok) throw new Error(`API returned ${res.status}`);
+            const json = await res.json();
+            if (json.success && Array.isArray(json.documents)) {
+                documents = json.documents.map((doc) => ({
+                    id: doc.id,
+                    filename: doc.filename,
+                    displayName: doc.displayName ?? null,
+                    downloadUrl: (doc.downloadUrl ?? '').replace(/^http:\/\//, 'https://'),
+                }));
+            }
+        } catch (err) {
+            console.error('Failed to load documents:', err);
+        } finally {
+            loading = false;
+        }
+    });
 
     /**
      * Check if a document's display name or filename contains a keyword (case-insensitive).
@@ -192,7 +218,10 @@
                         </div>
                         {/if}
 
-                        {#if documents.length === 0}
+                        {#if loading}
+                        <h2 class="h4 mb-1">School Documents</h2>
+                        <p class="text-muted mb-0">Loading documents…</p>
+                        {:else if documents.length === 0}
                         <h2 class="h4 mb-1">School Documents</h2>
                         <p class="text-muted mb-0">
                             Documents are being updated. Please check back soon or contact the office.
