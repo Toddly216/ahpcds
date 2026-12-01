@@ -15,6 +15,9 @@
 		"vite": "^5.2.11"
 	},
 	"type": "module",
+	"engines": {
+		"node": ">=26.0.0"
+	},
 	"dependencies": {
 		"@splidejs/svelte-splide": "^0.2.9",
 		"aws-sdk": "^2.1616.0",
