@@ -133,8 +133,9 @@
                     <div class="col-12 col-md-6 mb-4 mb-md-0 text-center">
                         <a href="https://www.toddly.app/school-profile/Alamo-Heights-Presbyterian-Church-Day-School-San-Antonio-TX-5299?open_enrollment_modal=true" 
                             target="_blank"
+                            rel="noopener noreferrer"
                             class="btn btn-primary">
-                            Join our waitlist
+                            Enroll Now
                         </a>
                     </div>
                 </div>

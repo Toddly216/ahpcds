@@ -1,12 +1,35 @@
 <script>
-    // Updated documents
-    const calendar26_27Link = 'https://ahpcds.s3.us-east-2.amazonaws.com/2026-2027+AHPCDS+Calendar.pdf';
-    const calendar25_26Link = 'https://ahpcds.s3.us-east-2.amazonaws.com/2025-2026+School+Calendar.pdf';
-    const enrollmentFormTxHhsLink = 'https://ahpcds.s3.us-east-2.amazonaws.com/Enrollment+Form+-+TX+Health+and+Human+Services.pdf';
+    export let data;
 
-    // Existing documents (left as-is)
-    const admissionForm = 'https://ahpcds.s3.amazonaws.com/Admission-Information-Form.pdf';
-    const handbook = 'https://ahpcds.s3.us-east-2.amazonaws.com/2026+Handbook.pdf';
+    /** @type {Array<{id: number, filename: string, displayName: string|null, downloadUrl: string}>} */
+    const documents = data.documents || [];
+
+    /**
+     * Check if a document's display name or filename contains a keyword (case-insensitive).
+     * @param {typeof documents[0]} doc
+     * @param {string[]} keywords
+     */
+    function docMatches(doc, keywords) {
+        const haystack = `${doc.displayName || ''} ${doc.filename}`.toLowerCase();
+        return keywords.some(kw => haystack.includes(kw));
+    }
+
+    $: calendarDocs = documents.filter(d => docMatches(d, ['calendar']));
+    $: enrollmentDocs = documents.filter(d => docMatches(d, ['enrollment', 'registration', 'admission']));
+    $: handbookDocs = documents.filter(d => docMatches(d, ['handbook']));
+    $: otherDocs = documents.filter(d =>
+        !docMatches(d, ['calendar', 'enrollment', 'registration', 'admission', 'handbook'])
+    );
+
+    /** Return a readable label for a document. */
+    function docLabel(doc) {
+        if (doc.displayName) return doc.displayName;
+        return doc.filename
+            .replace(/\.[^.]+$/, '')
+            .replace(/[_+]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
 </script>
 
 <svelte:head>
@@ -40,26 +63,21 @@
                                     We provide child care Monday through Friday, except for closure days shown on the calendar.
                                 </p>
                             </div>
+                            {#if calendarDocs.length > 0}
                             <div class="d-flex flex-column gap-2 flex-shrink-0">
+                                {#each calendarDocs as doc}
                                 <a
-                                    href={calendar26_27Link}
+                                    href={doc.downloadUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     class="btn btn-primary btn-lg btn-pill"
-                                    aria-label="Open Calendar 2026–2027 PDF"
+                                    aria-label="Open {docLabel(doc)} PDF"
                                 >
-                                    Calendar 2026–2027
+                                    {docLabel(doc)}
                                 </a>
-                                <a
-                                    href={calendar25_26Link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="btn btn-primary btn-lg btn-pill"
-                                    aria-label="Open Calendar 2025–2026 PDF"
-                                >
-                                    Calendar 2025–2026
-                                </a>
+                                {/each}
                             </div>
+                            {/if}
                         </div>
 
                         <div class="mt-4">
@@ -121,37 +139,65 @@
             <div class="col-12 col-lg-5">
                 <div class="card card-soft h-100">
                     <div class="card-body p-4 p-md-5">
+                        {#if enrollmentDocs.length > 0}
                         <h2 class="h4 mb-1">Enrollment</h2>
                         <p class="text-muted mb-4">
                             Download and complete the required enrollment paperwork.
                         </p>
-
                         <div class="d-grid gap-2">
+                            {#each enrollmentDocs as doc}
                             <a
-                                href={enrollmentFormTxHhsLink}
+                                href={doc.downloadUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="btn btn-primary btn-lg btn-pill"
-                                aria-label="Open Enrollment Form (TX Health and Human Services) PDF"
+                                aria-label="Open {docLabel(doc)} PDF"
                             >
-                                Enrollment Form (TX HHS)
+                                {docLabel(doc)}
                             </a>
+                            {/each}
                         </div>
+                        {/if}
 
+                        {#if handbookDocs.length > 0 || otherDocs.length > 0}
+                        {#if enrollmentDocs.length > 0}
                         <hr class="my-4" />
-
-                        <h3 class="h6 text-uppercase text-muted mb-3">Other resources</h3>
+                        {/if}
+                        <h3 class="h6 text-uppercase text-muted mb-3">
+                            {enrollmentDocs.length > 0 ? 'Other resources' : 'School Documents'}
+                        </h3>
                         <div class="d-grid gap-2">
+                            {#each handbookDocs as doc}
                             <a
-                                href={handbook}
+                                href={doc.downloadUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="btn btn-primary btn-lg btn-pill"
-                                aria-label="Open Parent Handbook PDF"
+                                aria-label="Open {docLabel(doc)} PDF"
                             >
-                                Parent Handbook
+                                {docLabel(doc)}
                             </a>
+                            {/each}
+                            {#each otherDocs as doc}
+                            <a
+                                href={doc.downloadUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-primary btn-lg btn-pill"
+                                aria-label="Open {docLabel(doc)}"
+                            >
+                                {docLabel(doc)}
+                            </a>
+                            {/each}
                         </div>
+                        {/if}
+
+                        {#if documents.length === 0}
+                        <h2 class="h4 mb-1">School Documents</h2>
+                        <p class="text-muted mb-0">
+                            Documents are being updated. Please check back soon or contact the office.
+                        </p>
+                        {/if}
                     </div>
                 </div>
             </div>

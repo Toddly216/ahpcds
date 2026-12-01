@@ -91,7 +91,7 @@
 		<div class="site-footer__bottom">
 			<p class="mb-0 site-footer__muted">&copy; {currentYear} Alamo Heights Presbyterian Church Day School</p>
 			<p class="mb-0 site-footer__muted site-footer__nondiscrimination">
-				AHPCDS admits students of any race, color, and national or ethnic origin.
+				AHPCDS admits students of any race, color, religion, national and ethnic origin to all the rights, privileges, programs, and activities generally accorded or made available to students at the school. We do not discriminate on the basis of race, color, creed, origin, sex, religion, or disability.
 			</p>
 			<p class="mb-0 site-footer__muted">
 				Site created by

@@ -70,7 +70,7 @@
 							rel="noopener noreferrer"
 							class="btn btn-outline-dark btn-lg px-4 hero__secondary"
 						>
-							Join the waitlist
+							Enroll Now
 						</a>
 					</div>
 
