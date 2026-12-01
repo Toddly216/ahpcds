@@ -48,6 +48,11 @@
 					</li>
 					<li><a href="/forms" class="site-footer__link">Forms & Info</a></li>
 					<li><a href="/contact" class="site-footer__link">Contact</a></li>
+					<li>
+						<a href="https://alamoheightspres.com/" class="site-footer__link" target="_blank" rel="noopener noreferrer">
+							Alamo Heights Presbyterian Church
+						</a>
+					</li>
 				</ul>
 			</div>
 
@@ -85,6 +90,9 @@
 
 		<div class="site-footer__bottom">
 			<p class="mb-0 site-footer__muted">&copy; {currentYear} Alamo Heights Presbyterian Church Day School</p>
+			<p class="mb-0 site-footer__muted site-footer__nondiscrimination">
+				AHPCDS admits students of any race, color, and national or ethnic origin.
+			</p>
 			<p class="mb-0 site-footer__muted">
 				Site created by
 				<a class="site-footer__link" href="https://www.toddly.app/" target="_blank" rel="noopener noreferrer">Toddly</a>
@@ -223,5 +231,9 @@
 			flex-direction: row;
 			align-items: center;
 		}
+	}
+
+	.site-footer__nondiscrimination {
+		font-size: 0.85rem;
 	}
 </style>
