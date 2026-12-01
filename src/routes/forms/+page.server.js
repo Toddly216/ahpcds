@@ -1,21 +1,27 @@
 const SCHOOL_INFO_ID = 5299;
-const TODDLY_API_BASE = 'https://www.toddly.app';
+const API_URL = `https://www.toddly.app/api/public/schools/${SCHOOL_INFO_ID}/enrollment-docs`;
 
 /** @type {import('./$types').PageServerLoad} */
-export async function load({ fetch }) {
+export async function load() {
     try {
-        const res = await fetch(
-            `${TODDLY_API_BASE}/api/public/schools/${SCHOOL_INFO_ID}/enrollment-docs`
-        );
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+
+        const res = await fetch(API_URL, {
+            signal: controller.signal,
+            headers: { 'Accept': 'application/json' },
+        });
+        clearTimeout(timeout);
 
         if (!res.ok) {
-            console.error(`Toddly API returned ${res.status}`);
+            console.error(`[AHPCDS] Toddly API ${res.status}: ${res.statusText}`);
             return { documents: [] };
         }
 
         const json = await res.json();
 
         if (!json.success || !Array.isArray(json.documents)) {
+            console.error('[AHPCDS] Unexpected API response shape:', JSON.stringify(json).slice(0, 300));
             return { documents: [] };
         }
 
@@ -23,12 +29,12 @@ export async function load({ fetch }) {
             documents: json.documents.map((doc) => ({
                 id: doc.id,
                 filename: doc.filename,
-                displayName: doc.display_name ?? doc.displayName ?? null,
-                downloadUrl: doc.download_url ?? doc.downloadUrl,
+                displayName: doc.displayName ?? null,
+                downloadUrl: (doc.downloadUrl ?? '').replace(/^http:\/\//, 'https://'),
             })),
         };
     } catch (err) {
-        console.error('Failed to fetch documents from Toddly:', err);
+        console.error('[AHPCDS] Document fetch failed:', err?.message ?? err);
         return { documents: [] };
     }
 }
