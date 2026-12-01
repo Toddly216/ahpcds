@@ -10,7 +10,8 @@
 
     onMount(async () => {
         try {
-            const res = await fetch(API_URL, {
+            const cacheBust = `_cb=${Date.now()}`;
+            const res = await fetch(`${API_URL}?${cacheBust}`, {
                 headers: { 'Accept': 'application/json' },
             });
             if (!res.ok) throw new Error(`API returned ${res.status}`);
